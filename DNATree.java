@@ -11,7 +11,7 @@ import java.util.Scanner;
  */
 public class DNATree {
     public static void main(String[] args) {
-        Node node = new Node(false, 1);
+        Node node = new Node("", 1);
         DNATree DNAT = new DNATree();
         FileInputStream f;
         Scanner file;
