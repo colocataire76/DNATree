@@ -1,3 +1,7 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
 /**
  * DNA strand simulator
  *
@@ -16,6 +20,26 @@ public class Tree {
         height = 0;
     }
 
+    //Main Statement
+    public static void main(String[] args) throws FileNotFoundException {
+        Tree tree = new Tree();
+        Scanner filein = new Scanner(new File(args[0]));
+        while(filein.hasNext()) {
+            String seq = filein.nextLine();
+            String[] command = seq.split(" ");
+            if (command.length == 2 && command[0].equals("insert")){
+                Node node = (tree.getRoot() == null) ? tree.insert(new Node(command[1], 0), command[1], 0) : tree.insert(tree.getRoot(), command[1], 0);
+                System.out.println("Sequence " + command[1] + ((node.getSeq() != null && node.getLevel() != -1) ? " inserted at " + node.getLevel() : " already exists") + ".");
+            }
+            else if(command.length == 1 && command[0].equals("print")){
+                System.out.println("tree dump:");
+                if(tree.getRoot() == null) System.out.println();
+                else if(tree.getHeight() == 0) System.out.println(tree.getRoot());
+                else tree.print(tree.getRoot(), 0);
+            }
+        }
+    }
+
     /**
      * Inserts a {@code Node} into the given sequence tree.
      * @param n Root {@code Node} of tree (subtree for recursion).
@@ -29,10 +53,16 @@ public class Tree {
             return root = n;
         }
         //Exits program if given value is a duplicate
-        if(n.getSeq() != null) {
-            if (n.getSeq().equals(val)) {
-                System.out.println("Sequence " + val + " already exists at level " + lvl + ".");
-                return n;
+        if (n.getSeq() != null){
+            if(n.getSeq().equals(val)){
+                return new Node(null, -1);
+            }
+        }
+        else{
+            if(n.get$() != null) {
+                if (n.get$().getSeq() != null && (n.get$().getSeq()).equals(val)) {
+                    return new Node(null, -1);
+                }
             }
         }
 
@@ -50,7 +80,7 @@ public class Tree {
                 String temp = n.getSeq();
                 n.insert(n.getSeq(), false, lvl + 1);
                 height = Math.max(lvl, height);
-                if ((lvl == 0) ? temp.charAt(lvl) == val.charAt(lvl) : temp.charAt(lvl - 1) == val.charAt(lvl - 1)) {
+                if(temp.charAt(lvl) == val.charAt(lvl)) {
                     switch ((lvl == 0) ? temp.charAt(lvl) : temp.charAt(lvl - 1)) {
                         case 'A' -> {
                             return insert(n.getA(), val, lvl + 1);
@@ -72,7 +102,7 @@ public class Tree {
         //Root of subtree has at least 1 child node
         else{
             //Sets child node to given node if null; continues recursively otherwise
-            switch((lvl == 0) ? val.charAt(lvl) : val.charAt(lvl - 1)){
+            switch((lvl == 0 || lvl == 1) ? val.charAt(lvl) : val.charAt(lvl - 1)){
                 case 'A' -> {
                     if(n.getA() == null){
                         height = Math.max(lvl, height);
