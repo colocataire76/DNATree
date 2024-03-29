@@ -1,6 +1,6 @@
 public class Node {
     private boolean isLeaf;
-    private String seq = null;
+    private String seq;
     private Integer level;
     private Node[] nodes;
 
@@ -38,7 +38,7 @@ public class Node {
     public Node get$() { return nodes[4]; }
 
     /**
-     * @return {@code Integer} level of the {@code Node}.
+     * @return {@code int} level of the {@code Node}.
      */
     public int getLevel() { return level; }
 
@@ -51,88 +51,62 @@ public class Node {
      * @return {@code True} if {@code Node} is a leaf; {@code False} otherwise.
      */
     public boolean isLeaf(){ return isLeaf; }
-    //Setters
 
     /**
-     * Sets branch A to given {@code Node}.
-     * @param node {@code Node} to insert.
+     * Inserts the given value into appropriate child {@code Node} and sets the depth (level) to {@code null}.
+     * @param i {@code String} value to insert.
+     * @param last {@code true} will append to '$' child {@code Node} as a new {@code Node}; {@code false} will append the value to the relative child {@code Node} as a new {@code Node}.
+     * @param lvl {@code Integer} depth of {@code Node}.
+     * @return Inserted value as new {@code Node}.
      */
-    public Node setA(Node node) { return nodes[0] = node; }
-
-    /**
-     * Sets branch C to given {@code Node}.
-     * @param node {@code Node} to insert.
-     */
-    public Node setC(Node node) { return nodes[1] = node; }
-
-    /**
-     * Sets branch G to given {@code Node}.
-     * @param node {@code Node} to insert.
-     */
-    public Node setG(Node node) { return nodes[2] = node; }
-
-    /**
-     * Sets branch T to given {@code Node}.
-     * @param node {@code Node} to insert.
-     */
-    public Node setT(Node node) { return nodes[3] = node; }
-
-    /**
-     * Sets branch $ to given {@code Node}.
-     * @param node {@code Node} to insert.
-     */
-    public Node set$(Node node) { return nodes[4] = node; }
-
-    /**
-     * Sets {@code String} sequence to the given {@code Node}.
-     * @param s {@code String} to insert.
-     */
-    public void setSeq(String s) { seq = s; }
-
     public Node insert(String i, boolean last, int lvl){
-        switch(i.charAt(0)){
+        switch(i.charAt(i.length() - 1)){
             case 'A'->{
+                seq = null;
                 isLeaf = false;
                 level = null;
                 if(last){
-                    return nodes[4] = new Node(i, ++lvl);
+                    return nodes[4] = new Node(i, lvl);
                 }
                 else{
-                    return nodes[0] = new Node(i, ++lvl);
+                    return nodes[0] = new Node(i, lvl);
                 }
             }
             case 'C' ->{
+                seq = null;
                 isLeaf = false;
                 level = null;
                 if(last){
-                    return nodes[4] = new Node(i, ++lvl);
+                    return nodes[4] = new Node(i, lvl);
                 }
                 else{
-                    return nodes[1] = new Node(i, ++lvl);
+                    return nodes[1] = new Node(i, lvl);
                 }
             }
             case 'G' ->{
+                seq = null;
                 isLeaf = false;
                 level = null;
                 if(last){
-                    return nodes[4] = new Node(i, ++lvl);
+                    return nodes[4] = new Node(i, lvl);
                 }
                 else{
-                    return nodes[2] = new Node(i, ++lvl);
+                    return nodes[2] = new Node(i, lvl);
                 }
             }
             case 'T' ->{
+                seq = null;
                 isLeaf = false;
                 level = null;
                 if(last){
-                    return nodes[4] = new Node(i, ++lvl);
+                    return nodes[4] = new Node(i, lvl);
                 }
                 else{
-                    return nodes[3] = new Node(i, ++lvl);
+                    return nodes[3] = new Node(i, lvl);
                 }
             }
             default ->{
-                System.out.println("Expected A, C, G, T; Actual: " + i.charAt(0));
+                System.out.println("Expected A, C, G, T; Actual: " + i.charAt(i.length() - 1));
                 System.exit(1);
                 return new Node(i, lvl);
             }
