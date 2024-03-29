@@ -15,7 +15,7 @@ public class Tree {
     /**
      * Creates new {@code Tree} object storing root {@code Node} and height.
      */
-    public Tree(){
+    private Tree(){
         root = null;
         height = 0;
     }
@@ -23,8 +23,12 @@ public class Tree {
     //Main Statement
     public static void main(String[] args) throws FileNotFoundException {
         Tree tree = new Tree();
+        if(args.length == 0) {
+            System.out.println("No file given");
+            System.exit(1);
+        }
         Scanner filein = new Scanner(new File(args[0]));
-        while(filein.hasNext()) {
+        while(filein.hasNext()){
             String seq = filein.nextLine();
             String[] command = seq.split(" ");
             if (command.length == 2 && command[0].equals("insert")){
@@ -35,34 +39,28 @@ public class Tree {
                 System.out.println("tree dump:");
                 if(tree.getRoot() == null) System.out.println();
                 else if(tree.getHeight() == 0) System.out.println(tree.getRoot());
-                else tree.print(tree.getRoot(), 0);
+                else tree.print(tree.getRoot(), "");
             }
         }
     }
 
     /**
      * Inserts a {@code Node} into the given sequence tree.
-     * @param n Root {@code Node} of tree (subtree for recursion).
+     * @param n Root {@code Node} of tree.
      * @param val {@code String} to insert into tree.
-     * @param lvl {@code Integer} to start at (will break if not 0).
-     * @return Inserted {@code Node}.
+     * @param lvl {@code Integer} depth of given {@code Node}.
+     * @return inserted {@code Node}.
      */
-    public Node insert(Node n, String val, int lvl){
+    private Node insert(Node n, String val, int lvl){
         //Sets root if tree is empty
-        if(root == null){
-            return root = n;
-        }
-        //Exits program if given value is a duplicate
+        if(root == null) return root = n;
+        //Returns new Node with value 'null' and depth -1 if given value is a duplicate (Value = null and depth = -1 Nodes will be used for failed insert attempts).
         if (n.getSeq() != null){
-            if(n.getSeq().equals(val)){
-                return new Node(null, -1);
-            }
+            if(n.getSeq().equals(val)) return new Node(null, -1);
         }
         else{
             if(n.get$() != null) {
-                if (n.get$().getSeq() != null && (n.get$().getSeq()).equals(val)) {
-                    return new Node(null, -1);
-                }
+                if (n.get$().getSeq() != null && (n.get$().getSeq()).equals(val)) return new Node(null, -1);
             }
         }
 
@@ -147,35 +145,34 @@ public class Tree {
     /**
      * @return {@code Integer} height of {@code Tree}.
      */
-    public int getHeight() { return height; }
+    private int getHeight() { return height; }
 
     /**
      * @return Root {@code Node} of {@code Tree}.
      */
-    public Node getRoot() { return root; }
+    private Node getRoot() { return root; }
 
     /**
      * Prints all value
      * @param n {@code Node} root of tree.
      */
-    public void print(Node n, int depth){
-        for(int x = 0; x < depth; x++){ System.out.print("\t"); }
+    private void print(Node n, String depth){
         if(n == null){
-            System.out.print("E\n");
+            System.out.print(depth + "E\n");
             return;
         }
         //Node is internal
         if(n.getSeq() == null) {
-            System.out.print("I\n");
-            print(n.getA(), depth + 1);
-            print(n.getC(), depth + 1);
-            print(n.getG(), depth + 1);
-            print(n.getT(), depth + 1);
-            print(n.get$(), depth + 1);
+            System.out.print(depth + "I\n");
+            print(n.getA(), depth + "\t");
+            print(n.getC(), depth + "\t");
+            print(n.getG(), depth + "\t");
+            print(n.getT(), depth + "\t");
+            print(n.get$(), depth + "\t");
         }
         //Node is leaf with value
         else{
-            System.out.println(n);
+            System.out.println(depth + n);
         }
     }
 }
