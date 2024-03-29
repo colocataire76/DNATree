@@ -23,8 +23,12 @@ public class Tree {
     //Main Statement
     public static void main(String[] args) throws FileNotFoundException {
         Tree tree = new Tree();
-        if(args.length == 0) {
+        if(args.length == 0){
             System.out.println("No file given");
+            System.exit(1);
+        }
+        else if(args.length == 1 && !(args[0]).endsWith(".txt")){
+            System.out.println("Filetype " + ((args[0].charAt(args[0].length()-4) == '.') ? args[0].substring(args[0].length()-4) + " ": "") + "not supported.");
             System.exit(1);
         }
         Scanner filein = new Scanner(new File(args[0]));
@@ -38,7 +42,7 @@ public class Tree {
             else if(command.length == 1 && command[0].equals("print")){
                 System.out.println("tree dump:");
                 if(tree.getRoot() == null) System.out.println();
-                else if(tree.getHeight() == 0) System.out.println(tree.getRoot());
+                else if(tree.getHeight() == 0) System.out.println(tree.getRoot() + "\n");
                 else tree.print(tree.getRoot(), "");
             }
         }
