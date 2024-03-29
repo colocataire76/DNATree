@@ -16,7 +16,7 @@ public class DNATree {
         FileInputStream f;
         Scanner file;
         // Only accept one file.
-        if (args.length > 0) {
+        if (args.length > 1) {
             System.out.println("Only one input file is accepted");
             return;
         }
