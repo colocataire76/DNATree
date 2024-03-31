@@ -4,6 +4,12 @@ public class Node {
     private Integer level;
     private Node[] nodes;
 
+    /**
+     * Creates a {@code Node}. {@code Node} contains the level in the {@code Tree} and sequence if it is a leaf;
+     * sequence and level are {@code null} otherwise.
+     * @param e DNA sequence. {@code String} input allowing A, C, G, T; null if {@code Node} is not a leaf.
+     * @param lvl Depth of node. {@code Integer} if {@code Node} is a leaf; null otherwise.
+     */
     public Node(String e, int lvl){
         this.nodes = new Node[5];
         this.isLeaf = true;
@@ -46,6 +52,7 @@ public class Node {
      * @return {@code String} sequence of current node.
      */
     public String getSeq() { return seq; }
+
 
     /**
      * @return {@code True} if {@code Node} is a leaf; {@code False} otherwise.
@@ -105,14 +112,11 @@ public class Node {
                     return nodes[3] = new Node(i, lvl);
                 }
             }
-            default ->{
-                System.out.println("Expected A, C, G, T; Actual: " + i.charAt(i.length() - 1));
-                System.exit(1);
-                return new Node(i, lvl);
-            }
         }
+        return new Node(null, -1);
     }
 
+    //Prints only the given Node's sequence
     @Override
     public String toString() { return seq; }
 }
