@@ -3,8 +3,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 /**
- * DNA strand simulator
- *
+ * DNA Sequence Tree.
  * @author Colin Chu
  * @author James Heathcock
  */
@@ -13,7 +12,7 @@ public class Tree {
     private int height;
 
     /**
-     * Creates new {@code Tree} object storing root {@code Node} and height.
+     * Creates a new {@code Tree} object storing the root {@code node} and tree height.
      */
     private Tree(){
         root = null;
@@ -27,7 +26,12 @@ public class Tree {
             System.out.println("No file given");
             System.exit(1);
         }
+        //Checks if filetype is a text file with extension '.txt'.
         else if(args.length == 1 && !(args[0]).endsWith(".txt")){
+            /*
+            * Prints "Filetype not supported." if given file has no specified format;
+            * prints "Filetype (extension) not supported." otherwise.
+            */
             System.out.println("Filetype " + ((args[0].charAt(args[0].length()-4) == '.') ? args[0].substring(args[0].length()-4) + " ": "") + "not supported.");
             System.exit(1);
         }
@@ -36,7 +40,9 @@ public class Tree {
             String seq = filein.nextLine();
             String[] command = seq.split(" ");
             if (command.length == 2 && command[0].equals("insert")){
-                Node node = (tree.getRoot() == null) ? tree.insert(new Node(command[1], 0), command[1], 0) : tree.insert(tree.getRoot(), command[1], 0);
+                //Creates a new node if there is no root node; fetches root node otherwise.
+                Node node = tree.insert(((tree.getRoot() == null) ? new Node(command[1], 0) : tree.getRoot()), command[1], 0);
+                //Prints "Sequence (s) inserted at (depth)." if successful; prints "Sequence (s) already exists." otherwise.
                 System.out.println("Sequence " + command[1] + ((node.getSeq() != null && node.getLevel() != -1) ? " inserted at " + node.getLevel() : " already exists") + ".");
             }
             else if(command.length == 1 && command[0].equals("print")){
@@ -53,12 +59,12 @@ public class Tree {
      * @param n Root {@code Node} of tree.
      * @param val {@code String} to insert into tree.
      * @param lvl {@code Integer} depth of given {@code Node}.
-     * @return inserted {@code Node}.
+     * @return inserted {@code Node} if successfully inserted; .
      */
     private Node insert(Node n, String val, int lvl){
         //Sets root if tree is empty
         if(root == null) return root = n;
-        //Returns new Node with value 'null' and depth -1 if given value is a duplicate (Value = null and depth = -1 Nodes will be used for failed insert attempts).
+        //Returns new Node with value 'null' and depth -1 if given value is a duplicate.
         if (n.getSeq() != null){
             if(n.getSeq().equals(val)) return new Node(null, -1);
         }
@@ -104,7 +110,7 @@ public class Tree {
         //Root of subtree has at least 1 child node
         else{
             //Sets child node to given node if null; continues recursively otherwise
-            switch((lvl == 0 || lvl == 1) ? val.charAt(lvl) : val.charAt(lvl - 1)){
+            switch(val.charAt(lvl)){
                 case 'A' -> {
                     if(n.getA() == null){
                         height = Math.max(lvl, height);
@@ -141,9 +147,13 @@ public class Tree {
                         return insert(n.getT(), val, lvl + 1);
                     }
                 }
+                default ->{
+                    System.out.println("\nException at Sequence " + val + "\nExpected A, C, G, T. Received: " + val.charAt(lvl));
+                    System.exit(1);
+                }
             }
         }
-        return new Node(val, lvl + 1);
+        return new Node(null, -1);
     }
 
     /**
@@ -157,10 +167,12 @@ public class Tree {
     private Node getRoot() { return root; }
 
     /**
-     * Prints all value
+     * Prints all sequences in the {@code Tree}.
      * @param n {@code Node} root of tree.
+     * @param depth {@code String} tab depth of tree.
      */
     private void print(Node n, String depth){
+        //Node has no value
         if(n == null){
             System.out.print(depth + "E\n");
             return;
