@@ -104,7 +104,7 @@ public class Node {
      * @return Inserted value as new {@code Node}.
      */
     public Node insert(String i, boolean last, int lvl) {
-        switch (i.charAt(i.length() - 1)) {
+        switch (switch((i.length() <= lvl) ? i.charAt(i.length() - 1) : i.charAt(lvl - 1)){) {
             case 'A' -> {
                 seq = null;
                 isLeaf = false;
