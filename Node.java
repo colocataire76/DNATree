@@ -8,7 +8,7 @@ public class Node {
      * Creates a {@code Node}. {@code Node} contains the level in the
      * {@code Tree} and sequence if it is a leaf;
      * sequence and level are {@code null} otherwise.
-     * 
+     *
      * @param e
      *            DNA sequence. {@code String} input allowing A, C, G, T; null
      *            if {@code Node} is not a leaf.
@@ -16,7 +16,7 @@ public class Node {
      *            Depth of node. {@code Integer} if {@code Node} is a leaf; null
      *            otherwise.
      */
-    public Node(String e, int lvl) {
+    public Node(String e, int lvl){
         this.nodes = new Node[5];
         this.isLeaf = true;
         this.level = lvl;
@@ -92,7 +92,7 @@ public class Node {
     /**
      * Inserts the given value into appropriate child {@code Node} and sets the
      * depth (level) to {@code null}.
-     * 
+     *
      * @param i
      *            {@code String} value to insert.
      * @param last
@@ -103,57 +103,61 @@ public class Node {
      *            {@code Integer} depth of {@code Node}.
      * @return Inserted value as new {@code Node}.
      */
-    public Node insert(String i, boolean last, int lvl) {
-        switch (switch((i.length() <= lvl) ? i.charAt(i.length() - 1) : i.charAt(lvl - 1)){) {
-            case 'A' -> {
+    public Node insert(String i, boolean last, int lvl){
+        switch((i.length() <= lvl) ? i.charAt(i.length() - 1) : i.charAt(lvl - 1)){
+            case 'A'->{
                 seq = null;
                 isLeaf = false;
                 level = null;
-                if (last) {
+                if(last){
                     return nodes[4] = new Node(i, lvl);
                 }
-                else {
+                else{
                     return nodes[0] = new Node(i, lvl);
                 }
             }
-            case 'C' -> {
+            case 'C' ->{
                 seq = null;
                 isLeaf = false;
                 level = null;
-                if (last) {
+                if(last){
                     return nodes[4] = new Node(i, lvl);
                 }
-                else {
+                else{
                     return nodes[1] = new Node(i, lvl);
                 }
             }
-            case 'G' -> {
+            case 'G' ->{
                 seq = null;
                 isLeaf = false;
                 level = null;
-                if (last) {
+                if(last){
                     return nodes[4] = new Node(i, lvl);
                 }
-                else {
+                else{
                     return nodes[2] = new Node(i, lvl);
                 }
             }
-            case 'T' -> {
+            case 'T' ->{
                 seq = null;
                 isLeaf = false;
                 level = null;
-                if (last) {
+                if(last){
                     return nodes[4] = new Node(i, lvl);
                 }
-                else {
+                else{
                     return nodes[3] = new Node(i, lvl);
                 }
+            }
+            default ->{
+                System.out.println("\nException at Sequence " + i + "\nExpected A, C, G, T. Received: " + i.charAt(lvl-1));
+                System.exit(1);
             }
         }
         return new Node(null, -1);
     }
-
-
+    
+    
     // Prints only the given Node's sequence
     @Override
     public String toString() {
