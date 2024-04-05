@@ -60,7 +60,7 @@ public class DNATree {
      * @param n Root {@code Node} of tree.
      * @param val {@code String} to insert into tree.
      * @param lvl {@code Integer} depth of given {@code Node}.
-     * @return inserted {@code Node} if successfully inserted; .
+     * @return inserted {@code Node} if successfully inserted.
      */
     private Node insert(Node n, String val, int lvl){
         //Sets root if tree is empty
@@ -94,7 +94,7 @@ public class DNATree {
             else{
                 String temp = n.getSeq();
                 n.insert(n.getSeq(), false, lvl + 1);
-                height = Math.max(lvl, height);
+                height = Math.max(lvl+1, height);
                 if((val.length() <= lvl) ? temp.charAt(lvl) == val.charAt(val.length()-1) : temp.charAt(lvl) == val.charAt(lvl)) {
                     switch ((lvl == 0) ? temp.charAt(lvl) : temp.charAt(lvl - 1)) {
                         case 'A' -> {
@@ -117,7 +117,6 @@ public class DNATree {
         //Root of subtree has at least 1 child node
         else{
             if(val.length() == lvl){
-                n.insert(n.getSeq(), false, lvl + 1);
                 n.insert(val, true, lvl + 1);
                 height = Math.max(lvl, height);
                 return new Node(val, lvl + 1);
