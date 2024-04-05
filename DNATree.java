@@ -52,6 +52,7 @@ public class DNATree {
                 else tree.print(tree.getRoot(), "");
             }
         }
+        filein.close();
     }
 
     /**
