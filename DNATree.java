@@ -116,6 +116,12 @@ public class DNATree {
         }
         //Root of subtree has at least 1 child node
         else{
+            if(val.length() == lvl){
+                n.insert(n.getSeq(), false, lvl + 1);
+                n.insert(val, true, lvl + 1);
+                height = Math.max(lvl, height);
+                return new Node(val, lvl + 1);
+            }
             //Sets child node to given node if null; continues recursively otherwise
             switch(val.charAt(lvl)){
                 case 'A' -> {
